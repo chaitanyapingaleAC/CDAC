@@ -1,0 +1,106 @@
+Installation guidelines 
+
+Development Environment Setup
+Setting up a local environment requires configuring the Java Development Kit (JDK), a Jakarta EE-compliant web container, and an IDE for building standard dynamic web applications.
+
+-------------------
+Follow these steps:
+
+*JDK Installation (Java 21 LTS)
+-Download the OpenJDK or Eclipse Temurin LTS release ( Java 21).
+-Set the JAVA_HOME environment variable pointing to your JDK installation directory.
+-Verify the installation in terminal/command prompt: java --version.
+
+-------------------------
+*Apache Tomcat 10.1.x Download and Configuration
+-Download the Apache Tomcat 10.1.x binary distribution (ZIP or tar.gz).
+-Tomcat 10+ implements the Jakarta EE specification using the modern jakarta.servlet.* package namespace.
+-Extract the archive to a local directory (e.g., /opt/tomcat or C:\apache-tomcat-10.1).
+
+-Once you extract it, just open the startup.bat/double click on the startup file in the windows or startup.sh in the linux. 
+-check localhost:8080 in browser. It should show the tomcat page.
+
+-Another option to start is to go to bin folder of installation directory and open cmd there.
+-Once you open cmd → give command→ catalina.bat run or startup.bat.
+
+catalina.bat run → Windows → Starts Tomcat in foreground
+Startup.bat → Windows  → Starts Tomcat in a separate window
+
+Check server status and manage it on tomcat page by setting up the username and password in config/tomcat-user file. You will get this on error page itself.
+
+
+-------------------------
+
+*STS Download
+
+-Download sts if not downloaded.
+-I have used sts 5.4  
+-Link : https://spring.io/tools#eclipse
+-Once downloaded, go to windows→ Perspective → Open perspective→ Java EE
+-If you are not able to see this then go to
+-help → eclipse marketplace  → search for → eclipse enterprise java and web developer tools → Install it. 
+-Now restart STS and check again for perspective.
+-before starting project, make sure you have Java EE perspective.
+
+--------------------------
+*Add Tomcat Server in STS
+
+-go to server tab and check for server. There will be no server.(If not able to see server click on windows→ show views→ servers.)
+-click on adding new server and then select apache 10.1
+-Give installation directory path → Browse directory and stop at the folder in which bin folder is available. Do not enter bin.
+-Click on ok.
+-Tomcat will be added. It will be in stopped condition. You can start it. 
+-It may give error on the first start, just start again. It will start normally. 
+-Logs can be checked in the Console.
+
+--------------------------
+
+
+Once all set, write your first servlet program. 
+
+File-->  new --> Dynamic web project. 
+-name the project -for eg. HelloServlet --> check Generate web.xml deployement descripter.
+-create new package->  write your first servlet there. (package name we gave--> com.cdac.servlets --> servlet we created-->FirstServlet)
+-you can check url mapping and change if you want. we kept unchanged. 
+-while creating servlet class--> check --> inherited abstract method, init, service and destroy method.
+-you can write a constructor and give print statement in all methods if you want.
+-chck in console what logs you are getting. 
+- you can use getWriter() in service method which will return PrintWriter obj to display html content using response.setContentType("text/html").
+
+
+for xml mapping--> 
+
+- you can comment annotation and make web.xml work.
+-do your mapping in web.xml.
+-in deployment desciptor (web.xml) servlet have 3 names
+1.file path name(actual file name)
+2. secret internal name
+3. public url. 
+
+	<servlet>
+      	<servlet-name>secret internal name</servlet-name>
+      	<servlet-class>filepath name</servlet-class>
+      </servlet>
+      
+      <servlet-mapping>
+      	<servlet-name>secret internal name</servlet-name>
+      	<url-pattern>public url pattern</url-pattern>
+      </servlet-mapping>
+
+
+in our code what we added--
+
+	<servlet>
+      	<servlet-name>First</servlet-name>   					<!--secret internal name -->
+      	<servlet-class>com.cdac.servlets.FirstServlet</servlet-class>		<!--file path name -->
+      </servlet>
+      
+      <servlet-mapping>
+      	<servlet-name>First</servlet-name>		<!--secret internal name -->
+      	<url-pattern>/welcome</url-pattern> 		<!--public url pattern -->
+      </servlet-mapping>
+
+----------------------------------------
+
+If you want to explore servlet docs, you can search → jakarta servlet api docs.
+
