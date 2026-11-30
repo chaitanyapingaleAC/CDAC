@@ -1,0 +1,15 @@
+### Life Cycle of a Servlet
+
+1. *Request Forwarding:* When a client sends a request for a servlet, the web server receives it and forwards it to the Servlet Container (also known as the Servlet Engine).
+
+2. *Class Loading:* The Servlet Container checks if the servlet class is already loaded in memory. If not, it locates the pre-compiled `.class` file and loads it using a classloader. (Note: Unlike JSPs, servlets are pre-compiled by the developer before deployment, not at runtime.)
+
+3. *Instantiation:* The Servlet Container creates a single instance (object) of the servlet class using its default no-argument constructor. This object stays in the server's memory for the rest of its lifecycle.
+
+4. *Initialization (`init()`):* The container calls the `init(ServletConfig)` method once right after instantiation (either when the server starts up if `load-on-startup` is configured, or when the first request arrives). This prepares resources like database connections before any requests are processed.
+
+5. *Request Processing (`service()`):* Once `init()` completes, the container calls the `service(ServletRequest, ServletResponse)` method for the initial request and directly for all subsequent requests. `service()` contains the core request-handling logic and dispatches the request to specific methods like `doGet()` or `doPost()`.
+
+6. *Multithreaded Execution:* By default, `service()` runs in a multithreaded environment. For n concurrent requests, the container assigns n worker threads from its thread pool, and each thread executes `service()` on the same single servlet instance.
+
+7. *Destruction (`destroy()`): When the application is unloaded or the server shuts down, the container calls the `destroy()` method **once** after all active threads finish executing `service()`. This releases allocated resources before the servlet object is garbage-collected.

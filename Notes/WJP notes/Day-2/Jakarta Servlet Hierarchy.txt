@@ -1,0 +1,49 @@
+**Jakarta Servlet Hierarchy**
+-=--=-=-=-=-=--==-=-=--====--=--=--=-=
+
+
+jakarta.servlet.Servlet (interface)
+          ▲
+          │  implements (also implements ServletConfig, Serializable)
+          │
+jakarta.servlet.GenericServlet (abstract class)
+          ▲
+          │  extends
+          │
+jakarta.servlet.http.HttpServlet (abstract class)
+
+
+-=--=-=-=-=-=--==-=-=--====--=--=--=-=-=-=--=-=-=-=-=-=-=-=-=-=-=-=-=--=----=-=-=-=-=-=-=-=-=-=
+
+Implementing jakarta.servlet.Servlet directly
+
+Use case: Full low-level control over the servlet lifecycle when you do not want to inherit default behavior from GenericServlet or HttpServlet.
+
+Core lifecycle methods: init(ServletConfig), service(ServletRequest, ServletResponse), and destroy(), along with getServletConfig() and getServletInfo().
+
+------------------------------------------------------------------------------------------------
+Extending jakarta.servlet.GenericServlet (Generic Servlet)
+
+Use case: Protocol-independent servlets (FTP, SMTP, custom TCP protocols) where you only need to override the abstract service(ServletRequest, ServletResponse) method.
+
+Additional interfaces implemented: jakarta.servlet.ServletConfig (for reading initialization parameters directly) and java.io.Serializable.
+
+-------------------------------------------------------------------------------------------------------
+Extending jakarta.servlet.http.HttpServlet (HTTP Servlet)
+
+Use case: Standard web applications handling HTTP/HTTPS requests.
+
+HTTP-specific methods: Overrides service() to dispatch requests to doGet(), doPost(), doPut(), doDelete(), doHead(), doOptions(), and doTrace().
+
+-----------------------------------------------------------------------------------------------------------------
+Key HTTP features:
+
+Cookies: Managed via jakarta.servlet.http.Cookie.
+
+Session tracking: Managed via jakarta.servlet.http.HttpSession (supports cookies, URL rewriting, and SSL sessions).
+
+Redirection & Request Dispatching: HttpServletResponse.sendRedirect() for client-side redirects and RequestDispatcher (forward() / include()) for server-side routing.
+
+Modern configuration & async support: Configured via @WebServlet (jakarta.servlet.annotation.WebServlet) instead of mandatory web.xml.
+
+

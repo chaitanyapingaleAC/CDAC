@@ -1,0 +1,5 @@
+1. Create an servlet app and practice redirect, requestDispatcher (include and forward method ) both.
+
+2. create an servlet web app using terminal and try start, stop from apache web page in localhost. 
+
+
