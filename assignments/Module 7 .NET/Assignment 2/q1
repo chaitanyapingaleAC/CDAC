@@ -1,0 +1,74 @@
+using System;
+class student
+{
+    public int rollno { get; }
+    public student(int rollno)
+    {
+        this.rollno = rollno;
+    }
+
+    private string name;
+    public string Name
+    {
+        get { return name; }
+        set
+        {
+            if (value == null)
+            {
+                throw new ArgumentNullException("value");
+            }
+            this.name = value;
+        }
+
+    }
+
+
+    private int marks;
+    public int Marks { get { return marks; }
+        set
+        {
+            if(value<0 || value > 100)
+            {
+                throw new ArgumentException("enter neat marks");
+            }
+            marks = value;
+        }
+    }
+
+
+
+    private char grade;
+    public char Grade { get
+        {
+            if (marks < 50)
+            {
+                return 'F';
+            }
+            else { return 'P'; }
+        } }
+
+
+}
+class Program
+{
+    public static void Main(string[] args)  
+    {
+        student s1 = new student(12)
+        {
+            Name = "cmp",
+            Marks = 85
+        };
+
+        Console.WriteLine("----- Student Profile -----");
+
+        Console.WriteLine($"Roll Number : {s1.rollno}");
+        Console.WriteLine($"Name        : {s1.Name}");
+        Console.WriteLine($"Marks       : {s1.Marks}");
+        Console.WriteLine($"Grade       : {s1.Grade}");
+
+
+
+
+
+    }
+}
