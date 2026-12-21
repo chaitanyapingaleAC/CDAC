@@ -1,0 +1,61 @@
+using System;
+
+public class BankAccount
+{
+
+
+	public static int totalaccno = 0;
+
+	public static string BankName { get; private set; }
+
+	static BankAccount()
+	{
+		BankName = "IDBI";
+		Console.WriteLine("initilizeds bankk...");
+
+	}
+
+	public BankAccount()
+	{
+
+		totalaccno++;
+
+	}
+
+    public static void ShowBankSummary()
+    {
+        Console.WriteLine("\n----- Bank Summary -----");
+        Console.WriteLine($"Bank Name: {BankName}");
+        Console.WriteLine($"Total Accounts: {totalAccounts}");
+    }
+
+}
+
+public class Class1
+{
+
+	public staic void main( string[] args)
+	{
+		BankAccount acc1=new BankAccount();
+        BankAccount account2 = new BankAccount();
+        BankAccount account3 = new BankAccount();
+
+
+        static double CalculateSimpleInterest(double principal, double rate, int years)
+        {
+            return (principal * rate * years) / 100;
+        }
+
+
+        double interest = CalculateSimpleInterest(10000, 5, 2);
+
+        Console.WriteLine("\n----- Simple Interest -----");
+        Console.WriteLine($"Principal: 10000");
+        Console.WriteLine($"Rate: 5%");
+        Console.WriteLine($"Years: 2");
+        Console.WriteLine($"Simple Interest: {interest}");
+
+    }
+}
+	
+
