@@ -1,0 +1,83 @@
+
+using System;
+
+// Abstract Parent Class
+abstract class Shape
+{
+   
+    protected string Name { get; set; }
+
+   
+    public Shape(string name)
+    {
+        Name = name;
+    }
+
+    // Abstract Method
+    public abstract double CalculateArea();
+
+    public void Display()
+    {
+        Console.WriteLine($"Shape Name: {Name}");
+        Console.WriteLine($"Area: {CalculateArea()}");
+    }
+}
+
+class Rectangle : Shape
+{
+    public double Length { get; set; }
+    public double Width { get; set; }
+
+    public Rectangle(double length, double width)
+        : base("Rectangle")
+    {
+        Length = length;
+        Width = width;
+    }
+
+   
+    public override double CalculateArea()
+    {
+        return Length * Width;
+    }
+}
+
+
+class Circle : Shape
+{
+    public double Radius { get; set; }
+
+    public Circle(double radius)
+        : base("Circle")
+    {
+        Radius = radius;
+    }
+
+    
+    public sealed override double CalculateArea()
+    {
+        return Math.PI * Radius * Radius;
+    }
+
+    // Further derived classes cannot override CalculateArea()
+    // because it is marked as sealed.
+}
+
+class Program
+{
+    static void Main()
+    {
+        
+        Rectangle r = new Rectangle(10, 5);
+
+        
+        Circle c = new Circle(7);
+
+        Console.WriteLine("----- Rectangle Details -----");
+        r.Display();
+
+        Console.WriteLine("\n----- Circle Details -----");
+        c.Display();
+    }
+}
+
